@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=64.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "terra-gen"
+version = "0.1.0"
+description = "程序化地形生成器 — 在終端機中創造壯麗的 ASCII/Unicode 地形世界"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.9"
+authors = [
+    {name = "lin-r0987765", email = "r0987765@gmail.com"},
+]
+keywords = ["procedural-generation", "terrain", "ascii-art", "cli", "perlin-noise"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Games/Entertainment",
+    "Topic :: Artistic Software",
+]
+dependencies = []
+
+[project.optional-dependencies]
+export = ["Pillow>=10.0"]
+dev = ["pytest>=7.0"]
+
+[project.scripts]
+terra-gen = "terra_gen.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
